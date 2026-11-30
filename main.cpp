@@ -10,22 +10,18 @@
 
 using namespace std;
 
-// ============================================================================
-// PHAN 1: CAU TRUC DU LIEU CHUNG (THUAN DU LIEU, KHONG OOP)
-// ============================================================================
+// Cau truc luu ket qua thuc thi cua mot giai thuat TSP
 struct TSPResult {
-    string algoName;      // Ten giai thuat
-    vector<int> path;     // Hanh trinh khep kin (vd: 0 -> 2 -> 3 -> 1 -> 0)
-    double totalCost;     // Tong do dai hanh trinh
-    double timeMs;        // Thoi gian thuc thi (mili giay)
-    long long basicOps;   // So phep toan co ban (gan, cong, so sanh)
-    bool skipped;         // True neu bo qua do vuot nguong an toan
-    string note;          // Ghi chu trang thai
+    string algoName;
+    vector<int> path;
+    double totalCost;
+    double timeMs;
+    long long basicOps;
+    bool skipped;
+    string note;
 };
 
-// ============================================================================
-// PHAN 2: DOC VA KIEM TRA DU LIEU TU FILE input.txt (KHONG NHAP TAY)
-// ============================================================================
+// Doc du lieu tu input.txt va kiem tra tinh hop le cua ma tran khoang cach
 bool readInputFromFile(const string& filename, int& n, vector<vector<double>>& dist, string& errorMsg) {
     n = 0;
     dist.clear();
@@ -36,20 +32,19 @@ bool readInputFromFile(const string& filename, int& n, vector<vector<double>>& d
         return false;
     }
 
-    // 1. Doc so luong thanh pho n
+    // Kiem tra so luong thanh pho n (phai la so nguyen >= 2)
     if (!(fin >> n)) {
         errorMsg = "LOI DU LIEU: File rong hoac gia tri 'n' o dong dau khong phai so nguyen.";
         fin.close();
         return false;
     }
-
     if (n < 2) {
         errorMsg = "LOI DU LIEU: So thanh pho n phai >= 2 (gia tri doc duoc: " + to_string(n) + ").";
         fin.close();
         return false;
     }
 
-    // 2. Doc ma tran khoang cach n x n va kiem tra tinh hop le
+    // Doc ma tran n x n va bat loi thieu so, sai kieu du lieu, trong so am hoac duong cheo khac 0
     dist.assign(n, vector<double>(n, 0.0));
     for (int i = 0; i < n; ++i) {
         for (int j = 0; j < n; ++j) {
@@ -76,7 +71,7 @@ bool readInputFromFile(const string& filename, int& n, vector<vector<double>>& d
         }
     }
 
-    // 3. Kiem tra du lieu du thua sau ma tran n x n
+    // Kiem tra du lieu du thua nam ngoai ma tran n x n
     string extra;
     if (fin >> extra) {
         errorMsg = "LOI DU LIEU: File chua nhieu du lieu hon ma tran "
@@ -89,11 +84,7 @@ bool readInputFromFile(const string& filename, int& n, vector<vector<double>>& d
     return true;
 }
 
-// ============================================================================
-// PHAN 3: CAC GIAI THUAT GIAI BAI TOAN TSP
-// ============================================================================
-
-// [THANH VIEN 1] Giai thuat 1: Vet can (Brute Force) - Chinh xac O(n!)
+// [Tran Duc Thang] Giai thuat Vet can (Brute Force) - Do phuc tap O(n!)
 TSPResult solveBruteForce(int n, const vector<vector<double>>& dist) {
     TSPResult res;
     res.algoName = "Vet can (Brute Force)";
@@ -102,7 +93,7 @@ TSPResult solveBruteForce(int n, const vector<vector<double>>& dist) {
     res.basicOps = 0;
     res.skipped = false;
 
-    // Chan nguong an toan N > 11 de tranh treo may
+    // Bo qua neu N > 11 de tranh treo may do do phuc tap giai thua O(n!)
     if (n > 11) {
         res.skipped = true;
         res.note = "Bo qua (N > 11 vuot nguong thoi gian cho giai thuat O(n!))";
@@ -111,6 +102,7 @@ TSPResult solveBruteForce(int n, const vector<vector<double>>& dist) {
 
     auto start = chrono::high_resolution_clock::now();
 
+    // Co dinh dinh xuat phat la 0, tao danh sach cac dinh 1..n-1 de sinh hoan vi
     vector<int> perm;
     for (int i = 1; i < n; ++i) {
         perm.push_back(i);
@@ -119,18 +111,19 @@ TSPResult solveBruteForce(int n, const vector<vector<double>>& dist) {
     double bestCost = numeric_limits<double>::infinity();
     vector<int> bestPerm = perm;
 
+    // Duyet tat ca (n - 1)! hoan vi va cap nhat hanh trinh co tong chi phi nho nhat
     do {
         double currentCost = dist[0][perm[0]];
-        res.basicOps++; // Phep gan khoi tao
+        res.basicOps++;
 
         for (int i = 0; i < n - 2; ++i) {
             currentCost += dist[perm[i]][perm[i + 1]];
-            res.basicOps++; // Phep cong don
+            res.basicOps++;
         }
         currentCost += dist[perm.back()][0];
-        res.basicOps++; // Phep cong quay ve 0
+        res.basicOps++;
 
-        res.basicOps++; // Phep so sanh
+        res.basicOps++;
         if (currentCost < bestCost) {
             bestCost = currentCost;
             bestPerm = perm;
@@ -139,6 +132,7 @@ TSPResult solveBruteForce(int n, const vector<vector<double>>& dist) {
 
     auto end = chrono::high_resolution_clock::now();
 
+    // Khoi phuc chu trinh khep kin: 0 -> ... -> 0
     res.path.push_back(0);
     for (int i = 0; i < (int)bestPerm.size(); ++i) {
         res.path.push_back(bestPerm[i]);
@@ -152,13 +146,11 @@ TSPResult solveBruteForce(int n, const vector<vector<double>>& dist) {
     return res;
 }
 
-// [THANH VIEN 2] Dan ham solveBranchAndBound(int n, const vector<vector<double>>& dist) vao day
+// [Nguyen The Hoang Anh] Dan ham solveBranchAndBound(int n, const vector<vector<double>>& dist) vao day
 
-// [THANH VIEN 3] Dan ham solveGreedy(int n, const vector<vector<double>>& dist) vao day
+// [Vo Pham Hoang Huy] Dan ham solveGreedy(int n, const vector<vector<double>>& dist) vao day
 
-// ============================================================================
-// PHAN 4: XUAT KET QUA RA MAN HINH CONSOLE VA FILE output.txt
-// ============================================================================
+// Xuat thong bao loi ra man hinh va file output.txt khi du lieu dau vao khong hop le
 void writeErrorOutput(const string& errorMsg, const string& outFilename) {
     cout << "\n======================================================\n";
     cout << "KET QUA KIEM TRA DU LIEU: THAT BAI\n";
@@ -175,6 +167,7 @@ void writeErrorOutput(const string& errorMsg, const string& outFilename) {
     }
 }
 
+// Xuat ket qua thuc thi cua cac giai thuat ra man hinh va file output.txt
 void writeSuccessOutput(int n,
                         const vector<vector<double>>& dist,
                         const vector<TSPResult>& results,
@@ -193,6 +186,7 @@ void writeSuccessOutput(int n,
         ss << "\n";
     }
 
+    // Tim chi phi tot nhat lam moc tinh ti le sai lech (%) cho giai thuat gan dung
     double bestCost = -1.0;
     for (size_t i = 0; i < results.size(); ++i) {
         if (!results[i].skipped && results[i].totalCost > 0) {
@@ -225,10 +219,8 @@ void writeSuccessOutput(int n,
     }
     ss << "--------------------------------------------------------------\n";
 
-    // 1. Xuat ra man hinh Console
     cout << ss.str();
 
-    // 2. Xuat ra file output.txt
     ofstream fout(outFilename.c_str());
     if (fout.is_open()) {
         fout << ss.str();
@@ -239,9 +231,6 @@ void writeSuccessOutput(int n,
     }
 }
 
-// ============================================================================
-// PHAN 5: CHUONG TRINH CHINH
-// ============================================================================
 int main() {
     const string INPUT_FILE = "input.txt";
     const string OUTPUT_FILE = "output.txt";
@@ -250,21 +239,21 @@ int main() {
     vector<vector<double>> dist;
     string errorMsg;
 
-    // 1. Doc va kiem tra du lieu tu file input.txt
+    // Doc va kiem tra du lieu dau vao tu file input.txt
     if (!readInputFromFile(INPUT_FILE, n, dist, errorMsg)) {
         writeErrorOutput(errorMsg, OUTPUT_FILE);
         return 1;
     }
 
-    // 2. Chay cac giai thuat
+    // Chay cac giai thuat va luu ket qua
     vector<TSPResult> results;
     results.push_back(solveBruteForce(n, dist));
 
-    // TODO (Khi TV2 va TV3 gui ham): Bo comment 2 dong duoi
+    // dan code vao xong thi bo cmt phan nay ra
     // results.push_back(solveBranchAndBound(n, dist));
     // results.push_back(solveGreedy(n, dist));
 
-    // 3. Xuat ket qua ra ca man hinh va file output.txt
+    // Xuat ket qua dong thoi ra man hinh va file output.txt
     writeSuccessOutput(n, dist, results, OUTPUT_FILE);
 
     return 0;
