@@ -1,0 +1,20 @@
+==============================================================
+KET QUA GIAI BAI TOAN NGUOI BAN HANG (TSP) - DOC TU input.txt
+So luong thanh pho (n): 4
+==============================================================
+
+Ma tran khoang cach doc duoc:
+    0.00    2.00    9.00   10.00
+    1.00    0.00    6.00    4.00
+   15.00    7.00    0.00    8.00
+    6.00    3.00   12.00    0.00
+
+--------------------------------------------------------------
+Giai thuat         : Vet can (Brute Force)
+Hanh trinh         : 0 -> 2 -> 3 -> 1 -> 0
+Tong do dai        : 21.00
+Sai lech (%)       : 0.00%
+Thoi gian thuc thi : 0.0026 ms
+So phep toan co ban: 30
+Ghi chu            : Loi giai toi uu chinh xac
+--------------------------------------------------------------

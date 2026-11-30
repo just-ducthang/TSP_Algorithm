@@ -1,0 +1,4 @@
+*.exe
+*.o
+tsp_app
+.vscode/
