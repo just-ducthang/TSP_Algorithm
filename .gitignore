@@ -1,4 +1,6 @@
 *.exe
 *.o
-tsp_app
+*.out
+__pycache__/
+*.pyc
 .vscode/
