@@ -39,8 +39,23 @@ g++ -std=c++11 main.cpp -o tsp_app
 * **Linux / macOS:** `./tsp_app`
 4. Kết quả (hành trình, tổng độ dài, tỉ lệ sai lệch, thời gian thực thi `ms` và số phép toán cơ bản) sẽ hiển thị trực tiếp trên **màn hình Console** và được ghi tự động vào tệp **`output.txt`**.
 
-## 5. Danh sách các bộ kiểm thử trong thư mục `tests/`
-* `test_dung_4dinh.txt`: Bộ test đúng nhỏ biết trước đáp án tối ưu (`21.00`, hành trình `0 -> 2 -> 3 -> 1 -> 0`).
-* `test_dung_6dinh.txt`: Bộ test đúng gồm 6 thành phố để kiểm tra thời gian chạy và số phép toán cơ bản.
-* `test_sai_thieu_du_lieu.txt`: Bộ test sai (khai báo `n = 4` nhưng dòng cuối thiếu phần tử).
-* `test_sai_ky_tu.txt`: Bộ test sai (chứa ký tự chữ cái `abc` thay vì giá trị số).
+## 5. Danh sách các bộ kiểm thử trong thư mục `tests/` (15 bộ test phủ kín biên và kiểm tra lỗi)
+
+### A. Nhóm bộ test đúng (Hợp lệ)
+1. `test_dung_bien_n2.txt`: Bộ test biên nhỏ nhất (`n = 2`), kiểm tra tính đúng đắn khi đồ thị chỉ có 2 thành phố.
+2. `test_dung_4d.txt`: Bộ test đúng chuẩn (`n = 4`) với đáp án tối ưu biết trước (`21.00`, hành trình `0 -> 2 -> 3 -> 1 -> 0`).
+3. `test_dung_so_thuc_doi_xung.txt`: Bộ test đúng (`n = 4`) với các giá trị khoảng cách là số thập phân đối xứng chính xác.
+4. `test_dung_canh_bang_0.txt`: Bộ test đúng (`n = 4`) có chứa các cạnh ngoài đường chéo chính bằng `0` (đồ thị vô hướng đặc biệt).
+5. `test_dung_6d.txt`: Bộ test đúng tiêu chuẩn gồm 6 thành phố để đo đạc thời gian chạy và số phép toán cơ bản.
+6. `test_dung_nguong_n12.txt`: Bộ test đúng (`n = 12`) vượt ngưỡng Vét cạn (`n > 11`), kiểm tra cơ chế tự động bỏ qua thuật toán Vét cạn và chạy Nhánh Cận + Tham lam.
+7. `test_dung_nguong_n19.txt`: Bộ test đúng (`n = 19`) vượt ngưỡng Nhánh cận (`n > 18`), kiểm tra cơ chế tự động bỏ qua Vét cạn và Nhánh cận, chỉ chạy giải thuật Tham lam.
+
+### B. Nhóm bộ test sai (Kiểm tra bắt lỗi dữ liệu đầu vào)
+8. `test_sai_file_rong.txt`: Kiểm tra lỗi file hoàn toàn trống (không có dữ liệu).
+9. `test_sai_n_nho_hon_2.txt`: Kiểm tra lỗi khi số lượng thành phố `n = 1` (< 2).
+10. `test_sai_n_khong_phai_so.txt`: Kiểm tra lỗi khi giá trị `n` ở dòng đầu không phải là số nguyên (ví dụ: `abc`).
+11. `test_sai_thieu_du_lieu.txt`: Kiểm tra lỗi khai báo `n = 4` nhưng ma trận thiếu phần tử ở cuối file.
+12. `test_sai_du_du_lieu.txt`: Kiểm tra lỗi khai báo `n = 3` nhưng có dữ liệu thừa vượt quá kích thước ma trận `3x3`.
+13. `test_sai_ky_tu.txt`: Kiểm tra lỗi chứa ký tự chữ cái (`abc`) thay vì giá trị số thực trong ma trận khoảng cách.
+14. `test_sai_trong_so_am.txt`: Kiểm tra lỗi chứa trọng số / khoảng cách âm (`< 0`).
+15. `test_sai_duong_cheo_khac_0.txt`: Kiểm tra lỗi phần tử đường chéo chính khác `0` (khoảng cách từ thành phố đến chính nó phải bằng 0).
