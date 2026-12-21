@@ -80,3 +80,28 @@ python plot_charts.py
 
 ### Quy ước tên tệp trong `tests/bench/`
 `n{NNN}_{type}_{KK}.txt` — ví dụ `n008_random_01.txt`, `n012_best_01.txt`, `n018_worst_01.txt`.
+
+## Bài tập thực hành mở rộng (Bitmask DP & BFS)
+
+Thư mục `leetcode/` lưu 3 bài tập thực hành có liên hệ trực tiếp đến kỹ thuật nén trạng thái `(u, mask)` và bài toán đường đi Hamilton (mở rộng từ Held–Karp / TSP):
+
+| Bài toán | Nền tảng | Tệp mã nguồn | Phương pháp | Độ phức tạp | Cách chạy |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 847. Shortest Path Visiting All Nodes | LeetCode (Hard) | `leetcode/leetcode847.cpp` | BFS đa nguồn + Bitmask | Thời gian: $O(\lvert E \rvert \cdot 2^n)$, xấu nhất $O(n^2 \cdot 2^n)$; Bộ nhớ: $O(n \cdot 2^n)$ | Nộp trực tiếp (hoặc biên dịch với `-DLOCAL` để chạy test mẫu) |
+| 943. Find the Shortest Superstring | LeetCode (Hard) | `leetcode/leetcode943.cpp` | Tiền xử lý độ chồng lấp + Bitmask DP + truy vết | DP: $O(n^2 \cdot 2^n)$; Bộ nhớ: $O(n \cdot 2^n)$ | Nộp trực tiếp (hoặc biên dịch với `-DLOCAL` để chạy test mẫu) |
+| Hamiltonian Flights | CSES | `leetcode/cses_hamiltonian.cpp` | Bitmask DP đếm đường đi có cắt tỉa (mod $10^9 + 7$) | Thời gian: $O(n^2 \cdot 2^{n-2})$; Bộ nhớ: khoảng 38 MB | Biên dịch & chạy độc lập bằng `g++` |
+
+### Lệnh biên dịch & kiểm thử nhanh
+
+```powershell
+# Kiểm thử 2 bài LeetCode (bật cờ -DLOCAL)
+g++ -std=c++11 -O2 -Wall -Wextra -DLOCAL leetcode/leetcode847.cpp -o leetcode847.exe
+.\leetcode847.exe
+
+g++ -std=c++11 -O2 -Wall -Wextra -DLOCAL leetcode/leetcode943.cpp -o leetcode943.exe
+.\leetcode943.exe
+
+# Biên dịch & chạy bài CSES độc lập
+g++ -std=c++11 -O2 -Wall -Wextra leetcode/cses_hamiltonian.cpp -o cses_hamiltonian.exe
+.\cses_hamiltonian.exe
+```
